@@ -44,7 +44,12 @@ API-Test-Automation-Framework/
 │
 ├── config/
 │   └── config.py
-│
+|
+│── screenshots/
+│   └── api-test-report.png
+|
+├── report.html
+|
 ├── tests/
 │   ├── conftest.py
 │   ├── test_auth.py
@@ -204,14 +209,34 @@ This allows test execution to be verified automatically without manually running
 
 ## Test Results
 
-The latest successful local and GitHub Actions test execution produced the following results:
+The latest test execution produced the following results:
 
-- **23 passed**
-- **24 xfailed**
+| Result | Count |
+|---|---:|
+| Passed | 23 |
+| XFailed | 24 |
+| Failed | 0 |
+| **Total** | **47** |
 
 The `xfail` status is used for scenarios where the API behavior differs from the expected behavior.
 
 Strict xfail handling is enabled so that if a previously failing scenario unexpectedly starts passing, Pytest reports it as an XPASS failure. This helps identify changes in API behavior that may require reviewing the test expectations and removing the corresponding marker.
+
+### HTML Test Report
+
+The project uses **pytest-html** to generate detailed HTML test reports.
+
+[View HTML Test Report](report.html)
+
+### Test Report Preview
+
+![API Test Report](screenshots/api-test-report.png)
+
+To generate a new HTML report, run:
+
+```bash
+python -m pytest --html=report.html --self-contained-html
+```
 
 ## Future Improvements
 

@@ -1,2 +1,4 @@
-requests
 pytest
+requests
+python-dotenv
+pytest-html
